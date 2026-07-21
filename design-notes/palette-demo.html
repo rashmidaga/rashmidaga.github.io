@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rashmi · 5 design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Karla:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; scroll-snap-type: y proximity; }
+  a { text-decoration: none; color: inherit; }
+  button { font: inherit; border: none; cursor: pointer; background: none; color: inherit; }
+
+  .opt {
+    min-height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; padding: 26px clamp(20px, 5vw, 72px) 30px;
+  }
+
+  /* ---------- shared demo scaffolding ---------- */
+  .demo-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 12px 22px; border-radius: 999px; max-width: 1060px; width: 100%; margin: 0 auto;
+    position: relative; z-index: 5;
+  }
+  .demo-nav .links { display: flex; gap: 22px; font-size: 13.5px; font-weight: 500; }
+  .demo-nav .links a { opacity: 0.75; transition: opacity .2s; position: relative; }
+  .demo-nav .links a:hover { opacity: 1; }
+  .brand { font-size: 17px; font-weight: 700; }
+
+  .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1060px; width: 100%; margin: 0 auto; position: relative; z-index: 3; padding: 34px 0 20px; }
+  .opt-label { font-size: 11.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; opacity: .85; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.3rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 17ch; margin-bottom: 16px; font-weight: 600; }
+  .sub { font-size: 16.5px; max-width: 52ch; line-height: 1.65; margin-bottom: 28px; opacity: .8; }
+
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+  .glass-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 14.5px; position: relative;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: transform .3s cubic-bezier(.22,.61,.21,1), box-shadow .3s, background .3s;
+  }
+  .glass-btn:hover { transform: translateY(-2px); }
+
+  .mini-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .mini {
+    border-radius: 16px; padding: 16px 18px; min-width: 200px; flex: 0 1 240px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform .3s cubic-bezier(.22,.61,.21,1);
+  }
+  .mini:hover { transform: translateY(-4px); }
+  .mini .k { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .65; margin-bottom: 6px; }
+  .mini .v { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .mini .big { font-size: 30px; font-weight: 700; line-height: 1.1; }
+
+  .palette-bar {
+    max-width: 1060px; width: 100%; margin: 26px auto 0; position: relative; z-index: 3;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 14px 18px; border-radius: 16px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .chips { display: flex; gap: 8px; }
+  .chip { width: 42px; height: 42px; border-radius: 12px; cursor: pointer; position: relative; border: 1px solid rgba(0,0,0,.08); transition: transform .2s; }
+  .chip:hover { transform: scale(1.12); }
+  .chip::after { content: attr(data-hex); position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 600; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  .chip:hover::after { opacity: .8; }
+  .why { font-size: 13px; line-height: 1.55; max-width: 520px; opacity: .85; }
+  .why b { font-weight: 700; }
+  .copied { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #1a1a1a; color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 13px; z-index: 99; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .copied.show { opacity: 1; }
+
+  /* dot nav */
+  .jump { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 11px; z-index: 50; }
+  .jump a { width: 10px; height: 10px; border-radius: 50%; background: #999; opacity: .45; transition: all .3s; position: relative; }
+  .jump a:hover { opacity: 1; transform: scale(1.3); }
+  .jump a span { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 600; white-space: nowrap; background: #1a1a1a; color: #fff; padding: 4px 10px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .jump a:hover span { opacity: 1; }
+
+  /* ================= OPTION 1 · FIRST LIGHT ================= */
+  .o1 { background: #fbf8f3; color: #241f19; font-family: 'Inter', sans-serif; }
+  .o1 h1, .o1 .brand { font-family: 'Fraunces', serif; }
+  .o1 h1 em { font-style: italic; color: #e8703a; }
+  .o1::before, .o1::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(90px); z-index: 1;
+  }
+  .o1::before { width: 44vw; height: 44vw; top: -12%; right: -6%; background: rgba(255, 196, 145, .55); animation: floaty 16s ease-in-out infinite alternate; }
+  .o1::after { width: 30vw; height: 30vw; bottom: -8%; left: -6%; background: rgba(255, 170, 145, .4); animation: floaty 20s ease-in-out infinite alternate-reverse; }
+  @keyframes floaty { to { transform: translate(4vw, -3vh) scale(1.12); } }
+  .o1 .demo-nav { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 32px -14px rgba(120,80,40,.25); backdrop-filter: blur(16px); }
+  .o1 .eyebrow { color: #c2571f; }
+  .o1 .glass-btn.primary { background: rgba(232,112,58,.88); color: #fff; border: 1px solid rgba(255,255,255,.5); box-shadow: 0 12px 28px -12px rgba(232,112,58,.65); }
+  .o1 .glass-btn.ghost { background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.85); color: #241f19; box-shadow: 0 8px 24px -14px rgba(120,80,40,.3); }
+  .o1 .mini { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 10px 30px -18px rgba(120,80,40,.3); }
+  .o1 .mini .big { color: #e8703a; font-family: 'Fraunces', serif; }
+  .o1 .palette-bar { background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); }
+
+  /* ================= OPTION 2 · PEACH PRISM ================= */
+  .o2 { color: #3a2e3f; font-family: 'Inter', sans-serif;
+    background: linear-gradient(130deg, #ffe9dc 0%, #fde5ef 34%, #f0e6ff 68%, #e2f1ff 100%);
+    background-size: 200% 200%; animation: mesh 18s ease-in-out infinite alternate; }
+  @keyframes mesh { to { background-position: 100% 100%; } }
+  .o2 h1, .o2 .brand { font-family: 'Sora', sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+  .o2 h1 em { font-style: normal; background: linear-gradient(90deg, #ff7a59, #c86dd7 60%, #5b8def); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .o2 .eyebrow { color: #b3548c; }
+  .o2 .demo-nav, .o2 .mini, .o2 .palette-bar {
+    background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 10px 34px -16px rgba(150,90,160,.35);
+  }
+  .o2 .glass-btn.primary {
+    color: #fff; border: 1px solid rgba(255,255,255,.6);
+    background: linear-gradient(90deg, rgba(255,122,89,.92), rgba(200,109,215,.92));
+    box-shadow: 0 12px 30px -12px rgba(200,109,215,.6);
+  }
+  .o2 .glass-btn.ghost { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); }
+  .o2 .mini { position: relative; }
+  .o2 .mini::before { content: ''; position: absolute; inset: -1px; border-radius: 17px; padding: 1px;
+    background: linear-gradient(120deg, rgba(255,122,89,.7), rgba(200,109,215,.7), rgba(91,141,239,.7));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .o2 .mini .big { background: linear-gradient(90deg, #ff7a59, #c86dd7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ================= OPTION 3 · PAPER & INK ================= */
+  .o3 { background: #fafaf7; color: #191919; font-family: 'Karla', sans-serif; }
+  .o3 h1, .o3 .brand { font-family: 'DM Serif Display', serif; font-weight: 400; }
+  .o3 h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); }
+  .o3 h1 em { font-style: italic; position: relative; }
+  .o3 h1 em::after { content: ''; position: absolute; left: 0; bottom: 6px; width: 100%; height: 10px; background: #ffd966; z-index: -1; }
+  .o3 .eyebrow { color: #191919; }
+  .o3 .eyebrow::before { content: '№ '; }
+  .o3::before { content: ''; position: absolute; top: 0; right: clamp(20px, 12vw, 180px); width: 1px; height: 100%; background: rgba(25,25,25,.12); }
+  .o3 .demo-nav { background: rgba(250,250,247,.7); border: 1px solid rgba(25,25,25,.14); backdrop-filter: blur(12px); border-radius: 0; }
+  .o3 .glass-btn.primary { background: rgba(25,25,25,.92); color: #fafaf7; border-radius: 0; border: 1px solid #191919; }
+  .o3 .glass-btn.ghost { background: rgba(255,255,255,.6); border: 1px solid rgba(25,25,25,.7); border-radius: 0; }
+  .o3 .glass-btn:hover { box-shadow: 4px 4px 0 #191919; transform: translate(-2px, -2px); }
+  .o3 .mini { border-radius: 0; background: rgba(255,255,255,.72); border: 1px solid rgba(25,25,25,.16); }
+  .o3 .mini:nth-child(1) { border-top: 6px solid #ffd966; }
+  .o3 .mini:nth-child(2) { border-top: 6px solid #ff8a7a; }
+  .o3 .mini:nth-child(3) { border-top: 6px solid #a8d8ea; }
+  .o3 .mini .big { font-family: 'DM Serif Display', serif; }
+  .o3 .palette-bar { border-radius: 0; background: rgba(255,255,255,.6); border: 1px solid rgba(25,25,25,.14); }
+
+  /* ================= OPTION 4 · DAWN ================= */
+  .o4 { color: #2b3440; font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #eaf3fb 0%, #f4eff5 62%, #fdeff0 100%); }
+  .o4::before { content: ''; position: absolute; left: 0; right: 0; bottom: 24%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(233,160,166,.9), transparent); }
+  .o4::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    right: 12%; bottom: calc(24% - 150px); background: radial-gradient(circle, rgba(255,214,214,.9), rgba(255,214,214,0) 70%); }
+  .o4 h1, .o4 .brand { font-family: 'Playfair Display', serif; font-weight: 500; }
+  .o4 h1 em { font-style: italic; color: #5b7db1; }
+  .o4 .eyebrow { color: #5b7db1; }
+  .o4 .demo-nav, .o4 .mini, .o4 .palette-bar {
+    background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.85);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 34px -20px rgba(80,110,150,.4);
+  }
+  .o4 .glass-btn.primary { background: rgba(91,125,177,.9); color: #fff; border: 1px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 12px 26px -12px rgba(91,125,177,.6); }
+  .o4 .glass-btn.ghost { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+  .o4 .mini .big { color: #5b7db1; font-family: 'Playfair Display', serif; }
+
+  /* ================= OPTION 5 · TERRA SAGE ================= */
+  .o5 { background: #f7f5ef; color: #2e2a24; font-family: 'Karla', sans-serif; }
+  .o5 h1, .o5 .brand { font-family: 'Fraunces', serif; }
+  .o5 h1 em { font-style: italic; color: #c96f4a; }
+  .o5 .blob { position: absolute; z-index: 1; }
+  .o5 .blob.a { width: 380px; height: 300px; right: 6%; top: 12%; background: #dde5d6;
+    border-radius: 58% 42% 55% 45% / 52% 55% 45% 48%; animation: morph 14s ease-in-out infinite alternate; }
+  .o5 .blob.b { width: 200px; height: 230px; right: 16%; top: 34%; background: #c96f4a; opacity: .16;
+    border-radius: 45% 55% 48% 52% / 55% 45% 58% 42%; animation: morph 18s ease-in-out infinite alternate-reverse; }
+  @keyframes morph { to { border-radius: 45% 55% 42% 58% / 48% 52% 55% 45%; transform: rotate(8deg) scale(1.06); } }
+  .o5 .eyebrow { color: #7d8a6f; }
+  .o5 .demo-nav, .o5 .mini, .o5 .palette-bar {
+    background: rgba(255,255,255,.55); border: 1px solid rgba(148,160,132,.35);
+    box-shadow: 0 12px 30px -20px rgba(90,90,60,.4); backdrop-filter: blur(12px);
+  }
+  .o5 .demo-nav { border-radius: 999px; }
+  .o5 .mini { border-radius: 22px 22px 22px 6px; }
+  .o5 .glass-btn.primary { background: rgba(201,111,74,.9); color: #fff; border: 1px solid rgba(255,255,255,.5);
+    box-shadow: 0 12px 26px -12px rgba(201,111,74,.6); border-radius: 999px; }
+  .o5 .glass-btn.ghost { background: rgba(255,255,255,.55); border: 1px solid rgba(148,160,132,.55); border-radius: 999px; }
+  .o5 .mini .big { color: #c96f4a; font-family: 'Fraunces', serif; }
+
+  @media (max-width: 720px) {
+    .demo-nav .links { display: none; }
+    .jump { right: 10px; }
+    .why { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="copied" id="copied">copied!</div>
+
+<nav class="jump" aria-label="Options">
+  <a href="#o1"><span>1 · First Light</span></a>
+  <a href="#o2"><span>2 · Peach Prism</span></a>
+  <a href="#o3"><span>3 · Paper &amp; Ink</span></a>
+  <a href="#o4"><span>4 · Dawn</span></a>
+  <a href="#o5"><span>5 · Terra Sage</span></a>
+</nav>
+
+<!-- ============ 1 · FIRST LIGHT ============ -->
+<section class="opt o1" id="o1">
+  <div class="demo-nav">
+    <span class="brand">Rashmi <em style="font-style:italic;color:#e8703a">Daga</em></span>
+    <span class="links"><a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a></span>
+    <button class="glass-btn primary" style="padding:9px 20px;font-size:13px">Connect</button>
+  </div>
+  <div class="stage">
+    <div class="opt-label">Option 1 · First Light</div>
+    <div class="eyebrow">Analyst turned product manager</div>
+    <h1>Hi, I'm Rashmi. I turn messy questions into <em>shipped answers.</em></h1>
+    <p class="sub">Your current warm world, but lifted: airier ivory, a softer apricot, and everything floating on frosted glass instead of solid cards.</p>
+    <div class="cta-row">
+      <button class="glass-btn primary">Let's talk</button>
+      <button class="glass-btn ghost">See the work ↓</button>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><div class="k">Project</div><div class="v">InsightAI · ask data anything</div></div>
+      <div class="mini"><div class="k">Impact</div><div class="big">80%</div><div class="v" style="opacity:.7;font-weight:500">less manual analysis</div></div>
+      <div class="mini"><div class="k">Kind words</div><div class="v">"Sharp data instincts, systems-level thinking."</div></div>
+    </div>
+  </div>
+  <div class="palette-bar">
+    <div class="chips">
+      <span class="chip" style="background:#fbf8f3" data-hex="#FBF8F3"></span>
+      <span class="chip" style="background:#ffe3c9" data-hex="#FFE3C9"></span>
+      <span class="chip" style="background:#e8703a" data-hex="#E8703A"></span>
+      <span class="chip" style="background:#241f19" data-hex="#241F19"></span>
+    </div>
+    <p class="why"><b>Why it's you:</b> keeps the warmth people already associate with you, minus the heaviness. <b>UX:</b> 60-30-10 rule (ivory / soft peach / apricot) so the one orange button is always the obvious next step.</p>
+  </div>
+</section>
+
+<!-- ============ 2 · PEACH PRISM ============ -->
+<section class="opt o2" id="o2">
+  <div class="demo-nav">
+    <span class="brand">Rashmi Daga</span>
+    <span class="links"><a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a></span>
+    <button class="glass-btn primary" style="padding:9px 20px;font-size:13px">Connect</button>
+  </div>
+  <div class="stage">
+    <div class="opt-label">Option 2 · Peach Prism</div>
+    <div class="eyebrow">Analyst turned product manager</div>
+    <h1>Hi, I'm Rashmi. I turn messy questions into <em>shipped answers.</em></h1>
+    <p class="sub">The boldest of the five: a slow-drifting pastel gradient, iridescent card borders, and full glassmorphism. Playful, modern, unmistakably confident.</p>
+    <div class="cta-row">
+      <button class="glass-btn primary">Let's talk</button>
+      <button class="glass-btn ghost">See the work ↓</button>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><div class="k">Project</div><div class="v">InsightAI · ask data anything</div></div>
+      <div class="mini"><div class="k">Impact</div><div class="big">80%</div><div class="v" style="opacity:.7;font-weight:500">less manual analysis</div></div>
+      <div class="mini"><div class="k">Kind words</div><div class="v">"Sharp data instincts, systems-level thinking."</div></div>
+    </div>
+  </div>
+  <div class="palette-bar">
+    <div class="chips">
+      <span class="chip" style="background:#ffe9dc" data-hex="#FFE9DC"></span>
+      <span class="chip" style="background:#f0e6ff" data-hex="#F0E6FF"></span>
+      <span class="chip" style="background:#ff7a59" data-hex="#FF7A59"></span>
+      <span class="chip" style="background:#c86dd7" data-hex="#C86DD7"></span>
+      <span class="chip" style="background:#3a2e3f" data-hex="#3A2E3F"></span>
+    </div>
+    <p class="why"><b>Why it's you:</b> maximum oomph; says "I ship modern product." <b>UX:</b> the gradient moves but content sits on still glass, so motion adds energy without ever hurting readability (motion-with-purpose principle).</p>
+  </div>
+</section>
+
+<!-- ============ 3 · PAPER & INK ============ -->
+<section class="opt o3" id="o3">
+  <div class="demo-nav">
+    <span class="brand">Rashmi Daga</span>
+    <span class="links"><a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a></span>
+    <button class="glass-btn primary" style="padding:9px 20px;font-size:13px">Connect</button>
+  </div>
+  <div class="stage">
+    <div class="opt-label">Option 3 · Paper &amp; Ink</div>
+    <div class="eyebrow">01 — Analyst turned product manager</div>
+    <h1>Hi, I'm Rashmi. I turn messy questions into <em>shipped answers.</em></h1>
+    <p class="sub">Editorial and gallery-like: near-white paper, big ink serif, and three sorbet accents used like index tabs. The most "portfolio as magazine" of the set.</p>
+    <div class="cta-row">
+      <button class="glass-btn primary">Let's talk</button>
+      <button class="glass-btn ghost">See the work ↓</button>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><div class="k">Project</div><div class="v">InsightAI · ask data anything</div></div>
+      <div class="mini"><div class="k">Impact</div><div class="big">80%</div><div class="v" style="opacity:.7;font-weight:500">less manual analysis</div></div>
+      <div class="mini"><div class="k">Kind words</div><div class="v">"Sharp data instincts, systems-level thinking."</div></div>
+    </div>
+  </div>
+  <div class="palette-bar">
+    <div class="chips">
+      <span class="chip" style="background:#fafaf7" data-hex="#FAFAF7"></span>
+      <span class="chip" style="background:#ffd966" data-hex="#FFD966"></span>
+      <span class="chip" style="background:#ff8a7a" data-hex="#FF8A7A"></span>
+      <span class="chip" style="background:#a8d8ea" data-hex="#A8D8EA"></span>
+      <span class="chip" style="background:#191919" data-hex="#191919"></span>
+    </div>
+    <p class="why"><b>Why it's you:</b> a reader and writer's aesthetic; the color tabs nod to your playful side while type does the talking. <b>UX:</b> color is pure wayfinding, one hue per section, so visitors always know where they are.</p>
+  </div>
+</section>
+
+<!-- ============ 4 · DAWN ============ -->
+<section class="opt o4" id="o4">
+  <div class="demo-nav">
+    <span class="brand">Rashmi Daga</span>
+    <span class="links"><a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a></span>
+    <button class="glass-btn primary" style="padding:9px 20px;font-size:13px">Connect</button>
+  </div>
+  <div class="stage">
+    <div class="opt-label">Option 4 · Dawn</div>
+    <div class="eyebrow">Analyst turned product manager</div>
+    <h1>Hi, I'm Rashmi. I turn messy questions into <em>shipped answers.</em></h1>
+    <p class="sub">Sky-to-blush horizon light with inner-glow glass. The calmest option: serene, spacious, and quietly premium, like early morning before a big day.</p>
+    <div class="cta-row">
+      <button class="glass-btn primary">Let's talk</button>
+      <button class="glass-btn ghost">See the work ↓</button>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><div class="k">Project</div><div class="v">InsightAI · ask data anything</div></div>
+      <div class="mini"><div class="k">Impact</div><div class="big">80%</div><div class="v" style="opacity:.7;font-weight:500">less manual analysis</div></div>
+      <div class="mini"><div class="k">Kind words</div><div class="v">"Sharp data instincts, systems-level thinking."</div></div>
+    </div>
+  </div>
+  <div class="palette-bar">
+    <div class="chips">
+      <span class="chip" style="background:#eaf3fb" data-hex="#EAF3FB"></span>
+      <span class="chip" style="background:#fdeff0" data-hex="#FDEFF0"></span>
+      <span class="chip" style="background:#5b7db1" data-hex="#5B7DB1"></span>
+      <span class="chip" style="background:#e9a0a6" data-hex="#E9A0A6"></span>
+      <span class="chip" style="background:#2b3440" data-hex="#2B3440"></span>
+    </div>
+    <p class="why"><b>Why it's you:</b> new-chapter energy; cool-headed analyst meets soft optimism. <b>UX:</b> low-saturation field keeps cognitive load low, so the eye rests on content and the single blue action (calm tech, one focal point per view).</p>
+  </div>
+</section>
+
+<!-- ============ 5 · TERRA SAGE ============ -->
+<section class="opt o5" id="o5">
+  <span class="blob a"></span><span class="blob b"></span>
+  <div class="demo-nav">
+    <span class="brand">Rashmi <em style="font-style:italic;color:#c96f4a">Daga</em></span>
+    <span class="links"><a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a></span>
+    <button class="glass-btn primary" style="padding:9px 20px;font-size:13px">Connect</button>
+  </div>
+  <div class="stage">
+    <div class="opt-label">Option 5 · Terra Sage</div>
+    <div class="eyebrow">Analyst turned product manager</div>
+    <h1>Hi, I'm Rashmi. I turn messy questions into <em>shipped answers.</em></h1>
+    <p class="sub">Cream, sage, and terracotta with soft organic blobs and one asymmetric corner on every card. Grounded and human, a botanical-studio kind of calm.</p>
+    <div class="cta-row">
+      <button class="glass-btn primary">Let's talk</button>
+      <button class="glass-btn ghost">See the work ↓</button>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><div class="k">Project</div><div class="v">InsightAI · ask data anything</div></div>
+      <div class="mini"><div class="k">Impact</div><div class="big">80%</div><div class="v" style="opacity:.7;font-weight:500">less manual analysis</div></div>
+      <div class="mini"><div class="k">Kind words</div><div class="v">"Sharp data instincts, systems-level thinking."</div></div>
+    </div>
+  </div>
+  <div class="palette-bar">
+    <div class="chips">
+      <span class="chip" style="background:#f7f5ef" data-hex="#F7F5EF"></span>
+      <span class="chip" style="background:#dde5d6" data-hex="#DDE5D6"></span>
+      <span class="chip" style="background:#c96f4a" data-hex="#C96F4A"></span>
+      <span class="chip" style="background:#7d8a6f" data-hex="#7D8A6F"></span>
+      <span class="chip" style="background:#2e2a24" data-hex="#2E2A24"></span>
+    </div>
+    <p class="why"><b>Why it's you:</b> warm and personable like today's site, but greener, softer, more organic; pairs beautifully with your illustrated Play world. <b>UX:</b> organic shapes guide the eye diagonally toward content (curve-following gaze), while glass keeps actions crisp.</p>
+  </div>
+</section>
+
+<script>
+  // ?only=o3 shows just that option (used for capturing single frames)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only && document.getElementById(only)) {
+    document.querySelectorAll('.opt').forEach(s => { if (s.id !== only) s.style.display = 'none'; });
+    const j = document.querySelector('.jump'); if (j) j.style.display = 'none';
+  }
+
+  // click a swatch to copy its hex
+  const toast = document.getElementById('copied');
+  document.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      navigator.clipboard && navigator.clipboard.writeText(c.dataset.hex);
+      toast.textContent = c.dataset.hex + ' copied';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1200);
+    });
+  });
+</script>
+</body>
+</html>

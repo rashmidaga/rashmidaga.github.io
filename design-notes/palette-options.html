@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rashmi · 3 light-to-dark palettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #101319; }
+  a { color: inherit; text-decoration: none; }
+  h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; line-height: 1.05; }
+  .accent-serif { font-family: 'Fraunces', serif; font-style: italic; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .opt { --pad: clamp(20px, 5vw, 64px); }
+  .band { padding: 46px var(--pad); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  .optlabel {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; padding: 14px var(--pad) 0;
+  }
+
+  /* ladder strip */
+  .ladder { display: flex; height: 74px; border-radius: 12px; overflow: hidden; margin-top: 18px; }
+  .ladder span { flex: 1; display: grid; place-items: end center; padding-bottom: 8px; font-size: 9.5px; font-family: 'JetBrains Mono', monospace; }
+
+  .hero-row { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .hero-row h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 14ch; margin-bottom: 14px; }
+  .lede { font-size: 15.5px; max-width: 46ch; margin-bottom: 22px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { border-radius: 999px; padding: 11px 24px; font-weight: 600; font-size: 14px; font-family: 'Space Grotesk', sans-serif; }
+  .btn.ghost { background: transparent; }
+  .qcard { border-radius: 18px; padding: 30px 22px 18px; position: relative; }
+  .qcard blockquote { font-family: 'Fraunces', serif; font-style: italic; font-size: 14.5px; line-height: 1.5; }
+  .qcard .who { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12.5px; margin-top: 14px; padding-top: 12px; }
+  .qmark { position: absolute; top: 2px; left: 18px; font-size: 46px; font-family: 'Fraunces', serif; font-style: italic; opacity: .4; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .mini { border-radius: 14px; padding: 16px 18px; }
+  .mini .k { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .mini .v { font-size: 14.5px; font-weight: 600; }
+  .chip { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; border-radius: 8px; padding: 4px 9px; margin: 4px 4px 0 0; }
+
+  .darkband h3 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 10px; }
+  .social { display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 12px 16px; margin-bottom: 9px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; }
+  .sname { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; }
+  .shandle { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .note { font-size: 12.5px; line-height: 1.6; padding: 16px var(--pad) 40px; }
+  .note b { font-weight: 700; }
+
+  /* ============ A · DAYBREAK (indigo) ============ */
+  .A .t1 { background: #fbfaf7; color: #191d28; }
+  .A .t2 { background: #f2efe9; color: #191d28; }
+  .A .t3 { background: #e6e3dd; color: #191d28; }
+  .A .t4 { background: linear-gradient(180deg, #e6e3dd, #10131b); height: 90px; }
+  .A .t5 { background: #10131b; color: #eef1f6; }
+  .A .optlabel { background: #fbfaf7; color: #4f46e5; }
+  .A .btn.solid { background: #4f46e5; color: #fff; }
+  .A .btn.ghost { border: 1.5px solid rgba(25,29,40,.18); color: #191d28; }
+  .A .qcard { background: #fff; border: 1px solid rgba(25,29,40,.1); box-shadow: 0 20px 40px -26px rgba(25,29,40,.35); }
+  .A .qcard .who { color: #4f46e5; border-top: 1px solid rgba(25,29,40,.1); }
+  .A .qmark { color: #4f46e5; }
+  .A .mini { background: #fff; border: 1px solid rgba(25,29,40,.1); }
+  .A .mini .k { color: #667084; }
+  .A .chip { background: rgba(79,70,229,.1); border: 1px solid rgba(79,70,229,.25); color: #4f46e5; }
+  .A .lede { color: #667084; }
+  .A .social { background: #1d2230; border: 1px solid rgba(238,241,246,.12); }
+  .A .avatar { background: conic-gradient(from 210deg, #6c6cf0, #4f46e5, #f0a848, #6c6cf0); }
+  .A .shandle { color: #9aa3b4; }
+  .A .accentword { color: #4f46e5; }
+  .A .note { background: #10131b; color: #9aa3b4; }
+
+  /* ============ B · SALT & INK (graphite + citrus) ============ */
+  .B .t1 { background: #ffffff; color: #14161a; }
+  .B .t2 { background: #f4f5f3; color: #14161a; }
+  .B .t3 { background: #e4e6e2; color: #14161a; }
+  .B .t4 { background: linear-gradient(180deg, #e4e6e2, #0e0f11); height: 90px; }
+  .B .t5 { background: #0e0f11; color: #f2f3f1; }
+  .B .optlabel { background: #ffffff; color: #5c7a2f; }
+  .B .btn.solid { background: #14161a; color: #d8f26a; }
+  .B .btn.ghost { border: 1.5px solid rgba(20,22,26,.2); color: #14161a; }
+  .B .qcard { background: #fff; border: 1px solid rgba(20,22,26,.12); box-shadow: 0 20px 40px -26px rgba(20,22,26,.3); }
+  .B .qcard .who { color: #5c7a2f; border-top: 1px solid rgba(20,22,26,.12); }
+  .B .qmark { color: #a9c94a; }
+  .B .mini { background: #fff; border: 1px solid rgba(20,22,26,.12); }
+  .B .mini .k { color: #6b716d; }
+  .B .chip { background: rgba(169,201,74,.18); border: 1px solid rgba(92,122,47,.35); color: #4e6828; }
+  .B .lede { color: #6b716d; }
+  .B .social { background: #17191c; border: 1px solid rgba(242,243,241,.12); }
+  .B .avatar { background: conic-gradient(from 210deg, #d8f26a, #a9c94a, #f2f3f1, #d8f26a); }
+  .B .shandle { color: #9ba09c; }
+  .B .accentword { color: #5c7a2f; }
+  .B .note { background: #0e0f11; color: #9ba09c; }
+
+  /* ============ C · EMBER (warm sand + terracotta) ============ */
+  .C .t1 { background: #fdf8f3; color: #241c18; }
+  .C .t2 { background: #f6ece2; color: #241c18; }
+  .C .t3 { background: #ead9c9; color: #241c18; }
+  .C .t4 { background: linear-gradient(180deg, #ead9c9, #17110f); height: 90px; }
+  .C .t5 { background: #17110f; color: #f6eee7; }
+  .C .optlabel { background: #fdf8f3; color: #b4441f; }
+  .C .btn.solid { background: #c2521f; color: #fff; }
+  .C .btn.ghost { border: 1.5px solid rgba(36,28,24,.2); color: #241c18; }
+  .C .qcard { background: #fff; border: 1px solid rgba(36,28,24,.1); box-shadow: 0 20px 40px -26px rgba(36,28,24,.35); }
+  .C .qcard .who { color: #b4441f; border-top: 1px solid rgba(36,28,24,.1); }
+  .C .qmark { color: #d98b4a; }
+  .C .mini { background: #fff; border: 1px solid rgba(36,28,24,.1); }
+  .C .mini .k { color: #7d6a5e; }
+  .C .chip { background: rgba(194,82,31,.1); border: 1px solid rgba(194,82,31,.28); color: #b4441f; }
+  .C .lede { color: #7d6a5e; }
+  .C .social { background: #241b17; border: 1px solid rgba(246,238,231,.12); }
+  .C .avatar { background: conic-gradient(from 210deg, #e8a06a, #c2521f, #f0c98a, #e8a06a); }
+  .C .shandle { color: #a4938a; }
+  .C .accentword { color: #c2521f; }
+  .C .note { background: #17110f; color: #a4938a; }
+
+  @media (max-width: 800px) {
+    .hero-row { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ OPTION A ============================ -->
+<section class="opt A" id="a">
+  <div class="optlabel">Option A · Daybreak — parchment to midnight, indigo accent</div>
+  <div class="band t1">
+    <div class="wrap">
+      <div class="hero-row">
+        <div>
+          <h2>Analyst brain, <span class="accent-serif accentword">builder hands.</span></h2>
+          <p class="lede">Four years turning data into decisions. Now I ship the product too.</p>
+          <div class="btns"><span class="btn solid">Let's talk</span><span class="btn ghost">See what I've shipped ↓</span></div>
+        </div>
+        <figure class="qcard">
+          <span class="qmark">“</span>
+          <blockquote>Sharp data instincts, systems-level thinking, and a proactive, solutions-first mindset.</blockquote>
+          <div class="who">Jon Hibbard</div>
+        </figure>
+      </div>
+      <div class="ladder">
+        <span style="background:#fbfaf7;color:#191d28">#FBFAF7</span>
+        <span style="background:#f2efe9;color:#191d28">#F2EFE9</span>
+        <span style="background:#e6e3dd;color:#191d28">#E6E3DD</span>
+        <span style="background:#4f46e5;color:#fff">#4F46E5</span>
+        <span style="background:#10131b;color:#eef1f6">#10131B</span>
+      </div>
+    </div>
+  </div>
+  <div class="band t2"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">The timeline</h3>
+    <div class="cards">
+      <div class="mini"><div class="k">2026 · Uncharted</div><div class="v">Product Analyst</div><span class="chip">7% reply rate</span><span class="chip">37 opportunities</span></div>
+      <div class="mini"><div class="k">2024 · Northeastern</div><div class="v">Business Analyst</div><span class="chip">-75% requests</span></div>
+      <div class="mini"><div class="k">2019 · Atos</div><div class="v">Technical BA</div><span class="chip">-75% tickets</span></div>
+    </div>
+  </div></div>
+  <div class="band t3"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">Portfolio</h3>
+    <p class="lede" style="margin-bottom:0">Cards get one step darker again before the page turns.</p>
+  </div></div>
+  <div class="t4"></div>
+  <div class="band t5 darkband"><div class="wrap">
+    <div class="hero-row">
+      <div>
+        <h3>Working on something <span class="accent-serif" style="color:#6c6cf0">interesting?</span></h3>
+        <p class="lede" style="color:#9aa3b4">The page has gone fully dark by the time you reach me.</p>
+      </div>
+      <div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">LinkedIn</span><br><span class="shandle">rashmi-daga-</span></span></div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">Instagram</span><br><span class="shandle">@rashmi__daga</span></span></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="note"><b>Why this one:</b> the indigo reads instantly as product and tech without being cold, and warm parchment at the top keeps it human. Highest contrast of the three, so your metrics chips and CTAs pop hardest. <b>This is my recommendation and what the site currently uses.</b></p>
+</section>
+
+<!-- ============================ OPTION B ============================ -->
+<section class="opt B" id="b">
+  <div class="optlabel">Option B · Salt &amp; Ink — pure white to true black, citrus accent</div>
+  <div class="band t1">
+    <div class="wrap">
+      <div class="hero-row">
+        <div>
+          <h2>Analyst brain, <span class="accent-serif accentword">builder hands.</span></h2>
+          <p class="lede">Four years turning data into decisions. Now I ship the product too.</p>
+          <div class="btns"><span class="btn solid">Let's talk</span><span class="btn ghost">See what I've shipped ↓</span></div>
+        </div>
+        <figure class="qcard">
+          <span class="qmark">“</span>
+          <blockquote>Sharp data instincts, systems-level thinking, and a proactive, solutions-first mindset.</blockquote>
+          <div class="who">Jon Hibbard</div>
+        </figure>
+      </div>
+      <div class="ladder">
+        <span style="background:#ffffff;color:#14161a">#FFFFFF</span>
+        <span style="background:#f4f5f3;color:#14161a">#F4F5F3</span>
+        <span style="background:#e4e6e2;color:#14161a">#E4E6E2</span>
+        <span style="background:#d8f26a;color:#14161a">#D8F26A</span>
+        <span style="background:#0e0f11;color:#f2f3f1">#0E0F11</span>
+      </div>
+    </div>
+  </div>
+  <div class="band t2"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">The timeline</h3>
+    <div class="cards">
+      <div class="mini"><div class="k">2026 · Uncharted</div><div class="v">Product Analyst</div><span class="chip">7% reply rate</span><span class="chip">37 opportunities</span></div>
+      <div class="mini"><div class="k">2024 · Northeastern</div><div class="v">Business Analyst</div><span class="chip">-75% requests</span></div>
+      <div class="mini"><div class="k">2019 · Atos</div><div class="v">Technical BA</div><span class="chip">-75% tickets</span></div>
+    </div>
+  </div></div>
+  <div class="band t3"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">Portfolio</h3>
+    <p class="lede" style="margin-bottom:0">Gallery-white, so the work supplies all the colour.</p>
+  </div></div>
+  <div class="t4"></div>
+  <div class="band t5 darkband"><div class="wrap">
+    <div class="hero-row">
+      <div>
+        <h3>Working on something <span class="accent-serif" style="color:#d8f26a">interesting?</span></h3>
+        <p class="lede" style="color:#9ba09c">Sharpest, most editorial of the three.</p>
+      </div>
+      <div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">LinkedIn</span><br><span class="shandle">rashmi-daga-</span></span></div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">Instagram</span><br><span class="shandle">@rashmi__daga</span></span></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="note"><b>Why this one:</b> maximum clarity, gallery energy. The citrus is used sparingly so it lands like a highlighter on your numbers. Pick this if you want the site to feel crisp and modern rather than warm.</p>
+</section>
+
+<!-- ============================ OPTION C ============================ -->
+<section class="opt C" id="c">
+  <div class="optlabel">Option C · Ember — warm sand to charred wood, terracotta accent</div>
+  <div class="band t1">
+    <div class="wrap">
+      <div class="hero-row">
+        <div>
+          <h2>Analyst brain, <span class="accent-serif accentword">builder hands.</span></h2>
+          <p class="lede">Four years turning data into decisions. Now I ship the product too.</p>
+          <div class="btns"><span class="btn solid">Let's talk</span><span class="btn ghost">See what I've shipped ↓</span></div>
+        </div>
+        <figure class="qcard">
+          <span class="qmark">“</span>
+          <blockquote>Sharp data instincts, systems-level thinking, and a proactive, solutions-first mindset.</blockquote>
+          <div class="who">Jon Hibbard</div>
+        </figure>
+      </div>
+      <div class="ladder">
+        <span style="background:#fdf8f3;color:#241c18">#FDF8F3</span>
+        <span style="background:#f6ece2;color:#241c18">#F6ECE2</span>
+        <span style="background:#ead9c9;color:#241c18">#EAD9C9</span>
+        <span style="background:#c2521f;color:#fff">#C2521F</span>
+        <span style="background:#17110f;color:#f6eee7">#17110F</span>
+      </div>
+    </div>
+  </div>
+  <div class="band t2"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">The timeline</h3>
+    <div class="cards">
+      <div class="mini"><div class="k">2026 · Uncharted</div><div class="v">Product Analyst</div><span class="chip">7% reply rate</span><span class="chip">37 opportunities</span></div>
+      <div class="mini"><div class="k">2024 · Northeastern</div><div class="v">Business Analyst</div><span class="chip">-75% requests</span></div>
+      <div class="mini"><div class="k">2019 · Atos</div><div class="v">Technical BA</div><span class="chip">-75% tickets</span></div>
+    </div>
+  </div></div>
+  <div class="band t3"><div class="wrap">
+    <h3 style="font-size:22px;margin-bottom:6px">Portfolio</h3>
+    <p class="lede" style="margin-bottom:0">Warmest of the three, closest to your Play illustrations.</p>
+  </div></div>
+  <div class="t4"></div>
+  <div class="band t5 darkband"><div class="wrap">
+    <div class="hero-row">
+      <div>
+        <h3>Working on something <span class="accent-serif" style="color:#e8a06a">interesting?</span></h3>
+        <p class="lede" style="color:#a4938a">Ends like embers rather than midnight.</p>
+      </div>
+      <div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">LinkedIn</span><br><span class="shandle">rashmi-daga-</span></span></div>
+        <div class="social"><span class="avatar"></span><span><span class="sname">Instagram</span><br><span class="shandle">@rashmi__daga</span></span></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="note"><b>Why this one:</b> the most personal and the friendliest handshake. It also matches your Play postcards and bookshelf without any repainting. Pick this if you want warmth to lead and the PM proof to follow.</p>
+</section>
+
+</body>
+</html>

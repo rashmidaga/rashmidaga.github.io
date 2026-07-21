@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rashmi · 5 concept worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Instrument+Serif:ital@0;1&family=VT323&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; scroll-snap-type: y proximity; background: #0a0a0a; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+  .world { min-height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .tagbar { position: absolute; top: 18px; left: 22px; z-index: 9; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .9; }
+  .whybar { position: absolute; bottom: 14px; left: 22px; right: 70px; z-index: 9; font-size: 12px; line-height: 1.5; opacity: .75; max-width: 760px; }
+  .whybar b { font-weight: 700; }
+
+  /* jump dots */
+  .jump { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 11px; z-index: 90; mix-blend-mode: difference; }
+  .jump a { width: 10px; height: 10px; border-radius: 50%; background: #fff; opacity: .4; transition: all .3s; position: relative; }
+  .jump a:hover { opacity: 1; transform: scale(1.3); }
+  .jump a span { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; white-space: nowrap; background: #fff; color: #000; padding: 4px 10px; border-radius: 4px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .jump a:hover span { opacity: 1; }
+
+  /* ============ 1 · THE LEDGER (brutalist data sheet) ============ */
+  .w1 { background: #f4f1ea; color: #111; font-family: 'Space Grotesk', sans-serif; }
+  .w1 .tagbar, .w1 .whybar { color: #111; }
+  .w1 .frame { flex: 1; display: flex; flex-direction: column; border: 2px solid #111; margin: 48px 22px 54px; }
+  .w1 .bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111; padding: 10px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; }
+  .w1 .bar .dot { color: #ff3b00; }
+  .w1 .grid { flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; }
+  .w1 .cell-hero { border-right: 2px solid #111; padding: 34px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .w1 h1 { font-family: 'Archivo', sans-serif; font-variation-settings: 'wdth' 120, 'wght' 900; text-transform: uppercase; font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: .95; letter-spacing: -0.01em; }
+  .w1 h1 .red { color: #ff3b00; }
+  .w1 .spec { font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 22px; max-width: 46ch; line-height: 1.7; }
+  .w1 .rows { display: flex; flex-direction: column; }
+  .w1 .row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; border-bottom: 2px solid #111; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer; transition: background .12s, color .12s; }
+  .w1 .row:last-child { border-bottom: none; }
+  .w1 .row:hover { background: #111; color: #f4f1ea; }
+  .w1 .row:hover .n { color: #ff3b00; }
+  .w1 .row .n { font-weight: 800; font-size: 22px; }
+  .w1 .ticker { border-top: 2px solid #111; overflow: hidden; padding: 9px 0; background: #ff3b00; color: #f4f1ea; }
+  .w1 .ticker-track { display: flex; width: max-content; animation: tick 22s linear infinite; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  .w1 .ticker-track span { padding: 0 26px; white-space: nowrap; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ============ 2 · NIGHT SHIFT (terminal) ============ */
+  .w2 { background: #0b0d0c; color: #c9f2d0; font-family: 'JetBrains Mono', monospace; }
+  .w2::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  .w2::before { content: ''; position: absolute; inset: -30%; z-index: 1; pointer-events: none;
+    background: radial-gradient(circle at 50% 40%, rgba(69, 255, 133, .09), transparent 55%); }
+  .w2 .tagbar { color: #45ff85; }
+  .w2 .whybar { color: #9fd8ab; }
+  .w2 .term { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 900px; width: 100%; margin: 0 auto; padding: 70px 26px; position: relative; z-index: 3; }
+  .w2 .line { font-size: 15px; line-height: 2.1; }
+  .w2 .p { color: #45ff85; }
+  .w2 .dim { color: #6f8f77; }
+  .w2 .out { color: #e8fff0; }
+  .w2 #typed { font-size: clamp(1.4rem, 3.4vw, 2.6rem); font-weight: 800; color: #e8fff0; min-height: 2.6em; margin: 12px 0 18px; }
+  .w2 .caret { display: inline-block; width: .55em; height: 1.1em; background: #45ff85; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .w2 .cmds { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .w2 .cmd { border: 1px solid #2c4433; padding: 9px 16px; font-size: 13px; color: #c9f2d0; background: rgba(69,255,133,.06); transition: all .15s; }
+  .w2 .cmd:hover { background: #45ff85; color: #0b0d0c; border-color: #45ff85; }
+  .w2 .stat { color: #45ff85; font-weight: 800; }
+
+  /* ============ 3 · LOUD TYPE (kinetic typography) ============ */
+  .w3 { background: #e8ff3c; color: #101010; cursor: crosshair; }
+  .w3 .tagbar, .w3 .whybar { color: #101010; }
+  .w3 .type-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 70px 22px; position: relative; z-index: 2; }
+  .w3 .kword { font-family: 'Archivo', sans-serif; text-transform: uppercase; line-height: .88; letter-spacing: -0.02em;
+    font-size: clamp(3rem, 11.5vw, 9.5rem); font-variation-settings: 'wdth' 78, 'wght' 500; transition: font-variation-settings .18s ease-out; white-space: nowrap; }
+  .w3 .kword em { font-style: normal; -webkit-text-stroke: 2px #101010; color: transparent; }
+  .w3 .kword:hover { font-variation-settings: 'wdth' 125, 'wght' 900; }
+  .w3 .krow { display: flex; align-items: baseline; gap: 3vw; }
+  .w3 .side { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; max-width: 24ch; line-height: 1.6; }
+  .w3 .navline { display: flex; gap: 26px; margin-top: 4vh; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+  .w3 .navline a { border-bottom: 3px solid #101010; padding-bottom: 3px; transition: all .15s; }
+  .w3 .navline a:hover { background: #101010; color: #e8ff3c; padding: 0 6px 3px; }
+
+  /* ============ 4 · THE ARCHIVE (swiss catalog) ============ */
+  .w4 { background: #fbfbf9; color: #141414; font-family: 'Inter', sans-serif; }
+  .w4 .tagbar, .w4 .whybar { color: #141414; }
+  .w4 .arch-head { padding: 58px 22px 8px; max-width: 1200px; width: 100%; margin: 0 auto; }
+  .w4 .arch-head h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; }
+  .w4 .arch-head h1 em { color: #d31f2b; }
+  .w4 .meta { display: flex; gap: 30px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #888; margin-top: 12px; }
+  .w4 .shelf { flex: 1; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; margin: 24px 0 46px; border-top: 1px solid #141414; border-bottom: 1px solid #141414; }
+  .w4 .item { min-width: min(340px, 78vw); scroll-snap-align: start; border-right: 1px solid #141414; padding: 26px 24px 30px; display: flex; flex-direction: column; gap: 14px; position: relative; transition: background .2s; }
+  .w4 .item:hover { background: #f0efe9; }
+  .w4 .idx { font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1; color: #d31f2b; }
+  .w4 .item h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .w4 .item p { font-size: 13.5px; line-height: 1.6; color: #555; flex: 1; }
+  .w4 .stamp { position: absolute; top: 20px; right: 18px; border: 1.5px solid #d31f2b; color: #d31f2b; font-size: 10px; font-weight: 700; letter-spacing: .12em; padding: 4px 8px; transform: rotate(6deg); text-transform: uppercase; }
+  .w4 .item .go { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid #141414; align-self: flex-start; padding-bottom: 2px; }
+  .w4 .item:hover .go { color: #d31f2b; border-color: #d31f2b; }
+  .w4 .hint { text-align: center; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: #999; padding-bottom: 4px; }
+
+  /* ============ 5 · RASHMI OS (retro desktop) ============ */
+  .w5 { background: #7d9cbf; color: #111; font-family: 'Inter', sans-serif;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 22px 22px; }
+  .w5 .tagbar { color: #fff; }
+  .w5 .whybar { color: #eaf1f8; bottom: 52px; }
+  .w5 .desk { flex: 1; position: relative; margin: 44px 20px 58px; }
+  .win { position: absolute; background: #f2f0e8; border: 2px solid #111; box-shadow: 6px 6px 0 rgba(17,17,17,.85); min-width: 250px; max-width: 92%; }
+  .win .title { display: flex; align-items: center; justify-content: space-between; background: #111; color: #f2f0e8; font-family: 'VT323', monospace; font-size: 17px; padding: 4px 10px; cursor: grab; user-select: none; }
+  .win .title:active { cursor: grabbing; }
+  .win .title .x { width: 14px; height: 14px; background: #ff5f56; border: 1.5px solid #111; }
+  .win .body { padding: 16px 18px; font-size: 13.5px; line-height: 1.6; }
+  .win .body h2 { font-family: 'VT323', monospace; font-size: 30px; line-height: 1; margin-bottom: 8px; }
+  .win .body .accent { color: #d31f2b; font-weight: 700; }
+  .win .btnrow { display: flex; gap: 8px; margin-top: 12px; }
+  .win .pxbtn { border: 2px solid #111; background: #ffd23f; padding: 6px 14px; font-family: 'VT323', monospace; font-size: 16px; box-shadow: 3px 3px 0 #111; transition: all .1s; }
+  .win .pxbtn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+  .w5 .taskbar { position: absolute; bottom: 0; left: 0; right: 0; background: #f2f0e8; border-top: 2px solid #111; display: flex; align-items: center; gap: 6px; padding: 6px 12px; font-family: 'VT323', monospace; font-size: 17px; z-index: 8; }
+  .w5 .taskbar .app { border: 2px solid #111; padding: 3px 12px; background: #fff; cursor: pointer; }
+  .w5 .taskbar .app:hover, .w5 .taskbar .app.on { background: #ffd23f; }
+  .w5 .taskbar .clock { margin-left: auto; }
+
+  @media (max-width: 800px) {
+    .w1 .grid { grid-template-columns: 1fr; }
+    .w1 .cell-hero { border-right: none; border-bottom: 2px solid #111; }
+    .w3 .kword { white-space: normal; }
+    .w3 .krow .side { display: none; }
+    .win { position: relative !important; left: 0 !important; top: 0 !important; margin: 10px 0; }
+    .w5 .desk { display: flex; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="jump">
+  <a href="?only=w1#w1" onclick="location='?only=&x='; return false;" style="display:none"></a>
+  <a href="#w1"><span>1 · The Ledger</span></a>
+  <a href="#w2"><span>2 · Night Shift</span></a>
+  <a href="#w3"><span>3 · Loud Type</span></a>
+  <a href="#w4"><span>4 · The Archive</span></a>
+  <a href="#w5"><span>5 · Rashmi OS</span></a>
+</nav>
+
+<!-- ============ 1 · THE LEDGER ============ -->
+<section class="world w1" id="w1">
+  <div class="tagbar">Option 1 · The Ledger — brutalist data sheet</div>
+  <div class="frame">
+    <div class="bar">
+      <span>RASHMI—DAGA / PRODUCT</span>
+      <span><span class="dot">●</span> OPEN TO INTERESTING PROBLEMS</span>
+      <span>FILE № 001</span>
+    </div>
+    <div class="grid">
+      <div class="cell-hero">
+        <h1>Messy questions in. <span class="red">Shipped answers</span> out.</h1>
+        <p class="spec">Business analyst turned product manager. Four years of turning stakeholder chaos into things engineers can build, with the SQL to prove whether it worked.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span>INSIGHTAI / GENAI ANALYTICS</span><span class="n">-80%</span></div>
+        <div class="row"><span>SMART PARKING / 0→1 MVP</span><span class="n">-75%</span></div>
+        <div class="row"><span>REBALANCE-AI / PORTFOLIO ANALYZER</span><span class="n">×5</span></div>
+        <div class="row"><span>SURVEY COMPLETION / A-B TESTED</span><span class="n">15→58</span></div>
+      </div>
+    </div>
+    <div class="ticker"><div class="ticker-track">
+      <span>SQL</span><span>POWER BI</span><span>TABLEAU</span><span>FIGMA</span><span>LANGGRAPH</span><span>PRDS</span><span>USER INTERVIEWS</span><span>ROOT-CAUSE ANALYSIS</span><span>A/B TESTING</span><span>SQL</span><span>POWER BI</span><span>TABLEAU</span><span>FIGMA</span><span>LANGGRAPH</span><span>PRDS</span><span>USER INTERVIEWS</span><span>ROOT-CAUSE ANALYSIS</span><span>A/B TESTING</span>
+    </div></div>
+  </div>
+  <div class="whybar"><b>Why it's you:</b> your analyst DNA turned into an aesthetic; the site IS a data sheet. <b>UX:</b> brutalist grid = zero decoration, everything is information; hover-invert rows make the work list feel alive.</div>
+</section>
+
+<!-- ============ 2 · NIGHT SHIFT ============ -->
+<section class="world w2" id="w2">
+  <div class="tagbar">Option 2 · Night Shift — the analyst's terminal</div>
+  <div class="term">
+    <p class="line dim">rashmi-os v4.0 — session started</p>
+    <p class="line"><span class="p">visitor@rashmi:~$</span> whoami --future</p>
+    <div id="typed"><span class="caret"></span></div>
+    <p class="line dim"># four years of asking better questions. now owning the answers.</p>
+    <p class="line out">insightai&nbsp;&nbsp;→ manual analysis <span class="stat">-80%</span>&nbsp;&nbsp;·&nbsp;&nbsp;smart-parking → search time <span class="stat">-75%</span>&nbsp;&nbsp;·&nbsp;&nbsp;rebalance-ai → <span class="stat">5</span> teardowns</p>
+    <div class="cmds">
+      <button class="cmd">./work</button>
+      <button class="cmd">./portfolio</button>
+      <button class="cmd">./play</button>
+      <button class="cmd">./connect --now</button>
+    </div>
+  </div>
+  <div class="whybar"><b>Why it's you:</b> the person who lives in the query editor, made cinematic. <b>UX:</b> commands double as nav so the metaphor never blocks wayfinding; live typing gives the 3-second hook.</div>
+</section>
+
+<!-- ============ 3 · LOUD TYPE ============ -->
+<section class="world w3" id="w3">
+  <div class="tagbar">Option 3 · Loud Type — kinetic typography</div>
+  <div class="type-stage">
+    <div class="krow"><h1 class="kword" data-k>Messy</h1><p class="side">RASHMI DAGA<br/>BUSINESS ANALYST → PRODUCT MANAGER</p></div>
+    <h1 class="kword" data-k>questions</h1>
+    <div class="krow"><h1 class="kword" data-k>become</h1><p class="side">INSIGHTAI −80% · SMART PARKING −75% · REBALANCE-AI ×5</p></div>
+    <h1 class="kword" data-k><em>shipped.</em></h1>
+    <nav class="navline">
+      <a href="#">Work</a><a href="#">Portfolio</a><a href="#">Play</a><a href="#">About</a><a href="#">Connect</a>
+    </nav>
+  </div>
+  <div class="whybar"><b>Why it's you:</b> one sentence, said at maximum volume; confidence as design. <b>UX:</b> type stretches toward your cursor (variable font axes), so the page physically responds to attention; nav stays a plain readable line.</div>
+</section>
+
+<!-- ============ 4 · THE ARCHIVE ============ -->
+<section class="world w4" id="w4">
+  <div class="tagbar">Option 4 · The Archive — catalog of shipped things</div>
+  <div class="arch-head">
+    <h1>Rashmi Daga, <em>catalogued.</em></h1>
+    <div class="meta"><span>Est. Mumbai</span><span>Now Boston</span><span>Analyst → PM</span><span>Drag to browse →</span></div>
+  </div>
+  <div class="shelf">
+    <div class="item">
+      <span class="stamp">Shipped</span>
+      <div class="idx">01</div>
+      <h3>InsightAI</h3>
+      <p>A multi-agent analytics assistant. Ask in plain English, get a governed answer with the reasoning shown. Manual analysis time down 80%.</p>
+      <span class="go">Open exhibit</span>
+    </div>
+    <div class="item">
+      <span class="stamp">Shipped</span>
+      <div class="idx">02</div>
+      <h3>Smart Parking</h3>
+      <p>Zero to one: interviews, PRD, validated MVP. Finds a spot before you circle the block twice. Search time down 75%.</p>
+      <span class="go">Open exhibit</span>
+    </div>
+    <div class="item">
+      <span class="stamp">Shipped</span>
+      <div class="idx">03</div>
+      <h3>RebalanceAI</h3>
+      <p>An investment portfolio analyzer built on a five-product teardown. Shows the drift, then the trades that fix it.</p>
+      <span class="go">Open exhibit</span>
+    </div>
+    <div class="item">
+      <span class="stamp">On view</span>
+      <div class="idx">04</div>
+      <h3>Kind words</h3>
+      <p>"Sharp data instincts, systems-level thinking, and a proactive, solutions-first mindset." Managers on record, receipts included.</p>
+      <span class="go">Read all three</span>
+    </div>
+    <div class="item">
+      <span class="stamp">Off duty</span>
+      <div class="idx">05</div>
+      <h3>Play</h3>
+      <p>The library, the pin board, the someday drawer. Proof there's a person operating the spreadsheets.</p>
+      <span class="go">Enter</span>
+    </div>
+  </div>
+  <div class="hint">Scroll sideways · every exhibit is numbered</div>
+  <div class="whybar" style="position:static;padding:0 22px 16px"><b>Why it's you:</b> museum-grade restraint with a red pulse; your work presented as artifacts worth cataloguing. <b>UX:</b> horizontal shelf turns browsing into handling objects; index numbers give constant "you are here."</div>
+</section>
+
+<!-- ============ 5 · RASHMI OS ============ -->
+<section class="world w5" id="w5">
+  <div class="tagbar">Option 5 · Rashmi OS — the portfolio as a desktop</div>
+  <div class="desk" id="desk">
+    <div class="win" style="left: 4%; top: 6%; width: 380px;" data-win>
+      <div class="title"><span>hello.txt</span><span class="x"></span></div>
+      <div class="body">
+        <h2>Hi, I'm Rashmi.</h2>
+        <p>Business analyst turned <span class="accent">product manager</span>. I turn messy questions into shipped answers. Drag these windows around, it's allowed.</p>
+        <div class="btnrow"><button class="pxbtn">Let's talk</button><button class="pxbtn" style="background:#fff">Resume.pdf</button></div>
+      </div>
+    </div>
+    <div class="win" style="left: 46%; top: 14%; width: 360px;" data-win>
+      <div class="title"><span>portfolio.exe</span><span class="x"></span></div>
+      <div class="body">
+        <p>▸ <b>InsightAI</b> — ask data anything <span class="accent">(-80% analysis time)</span><br/>
+           ▸ <b>Smart Parking</b> — park without circling <span class="accent">(-75% search)</span><br/>
+           ▸ <b>RebalanceAI</b> — portfolio drift, fixed <span class="accent">(5 teardowns)</span></p>
+        <div class="btnrow"><button class="pxbtn">Try one now</button></div>
+      </div>
+    </div>
+    <div class="win" style="left: 24%; top: 52%; width: 330px;" data-win>
+      <div class="title"><span>play.app</span><span class="x"></span></div>
+      <div class="body">
+        <p>🏊 learning to swim · 🏃 first 5K in october · ✈️ amsterdam &amp; vienna next · 📚 shelf is full</p>
+      </div>
+    </div>
+  </div>
+  <div class="taskbar">
+    <span class="app on">hello.txt</span><span class="app">portfolio.exe</span><span class="app">play.app</span><span class="app">connect.msg</span>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+  <div class="whybar"><b>Why it's you:</b> maximum play, zero corporate; memorable in a way no template can be. <b>UX:</b> the desktop metaphor is self-explaining (everyone knows windows and a taskbar), so novelty never costs navigation.</div>
+</section>
+
+<script>
+  // ?only=wN shows just that world (for single-frame capture)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only && document.getElementById(only)) {
+    document.querySelectorAll('.world').forEach(s => { if (s.id !== only) s.style.display = 'none'; });
+    const j = document.querySelector('.jump'); if (j) j.style.display = 'none';
+  }
+
+  // W2: terminal typing loop
+  const phrases = ['product manager.', 'question owner.', 'the person who checks the numbers after.', 'rashmi daga.'];
+  const typed = document.getElementById('typed');
+  let pi = 0, ci = 0, deleting = false;
+  function typeLoop() {
+    const full = phrases[pi];
+    ci += deleting ? -1 : 1;
+    typed.innerHTML = full.slice(0, ci) + '<span class="caret"></span>';
+    let wait = deleting ? 34 : 62;
+    if (!deleting && ci === full.length) { wait = 1500; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; wait = 350; }
+    setTimeout(typeLoop, wait);
+  }
+  typeLoop();
+
+  // W3: words react to cursor proximity (variable font axes)
+  const kwords = [...document.querySelectorAll('[data-k]')];
+  const w3 = document.getElementById('w3');
+  if (matchMedia('(pointer:fine)').matches) {
+    w3.addEventListener('mousemove', (e) => {
+      kwords.forEach(w => {
+        const r = w.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const d = Math.hypot(e.clientX - cx, e.clientY - cy);
+        const t = Math.max(0, 1 - d / 520);
+        const wdth = 78 + t * 47;   // 78 → 125
+        const wght = 500 + t * 400; // 500 → 900
+        w.style.fontVariationSettings = `'wdth' ${wdth.toFixed(1)}, 'wght' ${Math.round(wght)}`;
+      });
+    });
+  }
+
+  // W5: draggable windows + clock
+  let z = 10;
+  document.querySelectorAll('[data-win]').forEach(win => {
+    const bar = win.querySelector('.title');
+    bar.addEventListener('pointerdown', (e) => {
+      if (matchMedia('(max-width:800px)').matches) return;
+      e.preventDefault();
+      win.style.zIndex = ++z;
+      const desk = document.getElementById('desk').getBoundingClientRect();
+      const r = win.getBoundingClientRect();
+      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      const move = (ev) => {
+        win.style.left = Math.max(0, Math.min(ev.clientX - desk.left - ox, desk.width - r.width)) + 'px';
+        win.style.top = Math.max(0, Math.min(ev.clientY - desk.top - oy, desk.height - r.height)) + 'px';
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+  });
+  const clock = document.getElementById('clock');
+  setInterval(() => { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }, 1000);
+</script>
+</body>
+</html>
