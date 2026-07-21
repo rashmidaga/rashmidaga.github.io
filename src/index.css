@@ -127,9 +127,10 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 600; line-height: 1.06; lett
   max-width: 1180px; margin: 0 auto; padding: 0 28px; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between;
 }
-.wordmark { font-family: var(--disp); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--dk-text); }
-.wordmark .accent-serif { color: var(--mint); }
-.site-nav { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: var(--dk-muted); }
+.wordmark { font-family: var(--disp); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.wordmark .accent-serif { color: var(--mint-deep); }
+.site-header.on-dark .wordmark .accent-serif { color: var(--mint); }
+.site-nav { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
 .site-nav a { position: relative; transition: color 0.25s; }
 .site-nav a:not(.btn)::after {
   content: ''; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1.5px;
@@ -152,12 +153,15 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 600; line-height: 1.06; lett
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--mint); color: #06241a; box-shadow: 0 12px 30px -12px rgba(47, 211, 154, 0.5); }
 .btn-primary:hover { background: #4be0ab; box-shadow: 0 16px 36px -12px rgba(47, 211, 154, 0.6); }
-.btn-ghost { border: 1.5px solid var(--dk-line); color: var(--dk-text); background: rgba(255, 255, 255, 0.03); }
-.btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
-.v4-light .btn-ghost, .subpage .btn-ghost { border-color: var(--lt-line); color: var(--ink); background: transparent; }
-.v4-light .btn-ghost:hover, .subpage .btn-ghost:hover { border-color: var(--mint-deep); color: var(--mint-deep); }
-.btn-ink { background: var(--mint); color: #06241a; }
-.btn-ink:hover { background: #4be0ab; }
+/* ghost button reads on light by default; inverts inside dark sections */
+.btn-ghost { border: 1.5px solid var(--lt-line); color: var(--ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--mint-deep); color: var(--mint-deep); }
+.v4-contact .btn-ghost, .scene-ballast .btn-ghost {
+  border-color: var(--dk-line); color: var(--dk-text); background: rgba(255, 255, 255, 0.03);
+}
+.v4-contact .btn-ghost:hover, .scene-ballast .btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
+.btn-ink { background: var(--mint-deep); color: #fff; }
+.btn-ink:hover { background: var(--ever); }
 .btn-small { padding: 8px 18px; font-size: 13px; }
 .btn-disabled { background: transparent; border: 1.5px dashed var(--dk-line); color: var(--dk-muted); cursor: default; }
 .btn-arrow { transition: transform 0.3s var(--ease); display: inline-block; }

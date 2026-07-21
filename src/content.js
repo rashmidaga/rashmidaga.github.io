@@ -28,7 +28,7 @@ export const hero = {
   intro: 'Four years turning data into decisions. Now I ship the product too. Two of them are live below.',
   primaryCta: "Let's talk",
   secondaryCta: "See what I've shipped",
-  deckHint: 'click a card for the full quote',
+  deckHint: 'click to pause on a card',
 }
 
 export const marquee = [
