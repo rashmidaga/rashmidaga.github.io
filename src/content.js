@@ -229,7 +229,7 @@ export const play = {
   reading: {
     eyebrow: 'First, a reader',
     heading: 'The library',
-    blurb: 'Everything I have read and everything queued up next. Hover a spine to pull it out.',
+    blurb: 'Everything I have read and everything queued up next. Click a book to open its cover.',
     // Add or remove books freely. `note` is the line that pops up on hover.
     // Spine colour and size are chosen automatically from the title.
     shelves: [

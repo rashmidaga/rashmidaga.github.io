@@ -25,7 +25,7 @@ export default function Play() {
             <p className="play-blurb">{reading.blurb}</p>
           </Reveal>
           <Reveal delay={120}>
-            <Bookshelf shelves={reading.shelves} swap={reading.swap} />
+            <Bookshelf swap={reading.swap} />
           </Reveal>
         </section>
 
