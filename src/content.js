@@ -229,27 +229,40 @@ export const play = {
   reading: {
     eyebrow: 'First, a reader',
     heading: 'The library',
-    blurb: 'Read and to-read, side by side. Hover a spine for my one-line take.',
-    // note = the line that pops on hover. Swap in your real books + takes.
+    blurb: 'Everything I have read and everything queued up next. Hover a spine to pull it out.',
+    // Add or remove books freely. `note` is the line that pops up on hover.
+    // Spine colour and size are chosen automatically from the title.
     shelves: [
       {
         label: 'Read',
         books: [
           { title: 'Thinking, Fast and Slow', note: 'The one I quote too much.' },
           { title: 'Inspired', note: 'Made me want the PM job out loud.' },
-          { title: 'The Design of Everyday Things', note: 'Doors are products. Everything is.' },
+          // `short` is what fits on the spine; the pop-up shows the full title
+          { title: 'The Design of Everyday Things', short: 'Everyday Things', note: 'Doors are products. Everything is.' },
           { title: 'Educated', note: 'Read in two sittings.' },
           { title: 'Man’s Search for Meaning', note: 'Reread yearly.' },
+          { title: 'Atomic Habits', note: 'The one that actually stuck.' },
+          { title: 'Sapiens', note: 'Zoomed me all the way out.' },
+          { title: 'The Alchemist', note: 'Read it young, reread it differently.' },
+          { title: 'Hooked', note: 'Explains half my screen time.' },
+          { title: 'Lean In', note: 'Argued with it and learned from it.' },
+          { title: 'Normal People', note: 'Finished it in one sitting, quietly.' },
+          { title: 'The Kite Runner', note: 'Still think about the last page.' },
         ],
       },
       {
         label: 'To read',
-        ghost: true, // shows the "+ your pick?" spine
+        ghost: true, // shows the "recommend one" slot
         books: [
-          { title: 'Continuous Discovery Habits', note: 'Everyone keeps assigning me this.' },
+          { title: 'Continuous Discovery Habits', short: 'Discovery Habits', note: 'Everyone keeps assigning me this.' },
           { title: 'The Mom Test', note: 'Before my next user interview.' },
           { title: 'Shoe Dog', note: 'Saved for a long flight.' },
           { title: 'Range', note: 'For the generalist agenda.' },
+          { title: 'Escaping the Build Trap', note: 'Next on the product pile.' },
+          { title: 'Radical Candor', note: 'Recommended by three managers.' },
+          { title: 'Never Split the Difference', short: 'Never Split', note: 'For the negotiating I avoid.' },
+          { title: 'Tomorrow and Tomorrow', note: 'Told it is about making things.' },
         ],
       },
     ],
