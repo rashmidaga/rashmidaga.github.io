@@ -613,26 +613,24 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 600; line-height: 1.06; lett
   );
 }
 
-/* THE TITLE: upright letters, so it reads without tilting your head */
+/* THE TITLE: words stacked one above the next, the way a real spine
+   is printed. Each word stays horizontal and reads normally. */
 .spine-title {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  /* one single column of letters: without this the title wraps into
-     several right-to-left columns and reads scrambled */
-  white-space: nowrap;
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.28em;
+  width: 100%; padding: 0 4px;
   font-family: var(--disp);
-  font-size: var(--face, 12px);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.02;
-  color: rgba(255, 252, 246, 0.97);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-  max-height: calc(var(--h) - 28px);
-  overflow: hidden;
+  font-size: var(--face, 10px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.06;
+  color: rgba(255, 253, 248, 0.98);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
   text-align: center;
-  z-index: 2;
   user-select: none;
 }
+.spine-word { display: block; white-space: nowrap; }
 
 /* lift the book off the shelf on hover */
 .spine:hover, .spine:focus-visible {
@@ -686,13 +684,104 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 600; line-height: 1.06; lett
 }
 .cover-facts b { font-family: var(--mono); font-weight: 700; color: var(--ink); }
 
+/* the label that appears when you hover a book */
+.spine-label {
+  position: absolute; bottom: calc(100% + 12px); left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.97);
+  background: var(--ink); color: #fdfbf6; border-radius: 10px;
+  padding: 9px 14px; width: max-content; max-width: 250px;
+  opacity: 0; pointer-events: none; z-index: 20;
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--pop);
+  display: flex; flex-direction: column; gap: 2px; text-align: center;
+}
+.spine-label strong { font-family: var(--disp); font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.spine-label em { font-style: normal; font-size: 11.5px; opacity: 0.72; }
+.spine-label::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: var(--ink);
+}
+.spine:hover .spine-label, .spine:focus-visible .spine-label,
+.series-unit:hover .spine-label, .series-unit:focus-visible .spine-label {
+  opacity: 1; transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* ---------- a series, standing together as a boxed set ---------- */
+
+.series-unit {
+  position: relative; flex: 0 0 auto; height: var(--h, 260px);
+  display: flex; align-items: flex-end; padding: 0;
+  border-radius: 3px; cursor: pointer; outline: none;
+  transform-origin: bottom center;
+  transition: transform 0.45s var(--pop), box-shadow 0.45s var(--ease), filter 0.45s ease;
+  box-shadow: 0 12px 26px -14px rgba(20, 16, 12, 0.9), inset 0 0 0 1px rgba(20, 16, 12, 0.2);
+}
+.series-stack { display: flex; height: 100%; border-radius: inherit; overflow: hidden; }
+.series-vol {
+  height: 100%; background-color: #2f3a6b; background-size: cover; background-position: center;
+  border-right: 1px solid rgba(12, 10, 8, 0.45);
+}
+.series-vol:last-child { border-right: none; }
+.series-wash {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 10, 8, 0.5), rgba(12, 10, 8, 0.34) 45%, rgba(12, 10, 8, 0.72)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), rgba(255, 255, 255, 0.1) 14%, rgba(0, 0, 0, 0.36));
+}
+.series-band {
+  position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 7px 4px;
+  background: linear-gradient(180deg, rgba(240, 168, 72, 0.94), rgba(200, 128, 31, 0.94));
+  border-top: 1px solid rgba(255, 255, 255, 0.4); border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+.series-name {
+  font-family: var(--disp); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  color: #241a05; text-align: center; line-height: 1.1;
+}
+.series-n { font-family: var(--mono); font-size: 8.5px; color: rgba(36, 26, 5, 0.75); }
+.series-unit:hover, .series-unit:focus-visible {
+  transform: translateY(-16px) rotate(-1deg);
+  box-shadow: 0 30px 44px -18px rgba(20, 16, 12, 0.62);
+  filter: brightness(1.06); z-index: 6;
+}
+
+/* the series, opened */
+.series-sheet {
+  position: relative; background: var(--card); color: var(--ink);
+  border-radius: 18px; padding: 30px;
+  /* an explicit width, or the flex parent shrinks it to content and the
+     auto-fill grid collapses into a single column */
+  width: min(880px, 94vw);
+  max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.75);
+  animation: cover-open 0.45s var(--pop);
+}
+.series-head { margin-bottom: 22px; }
+.series-head h3 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 4px; }
+.series-head p { font-size: 14px; color: var(--ink-soft); }
+.series-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 20px;
+}
+.series-card { display: flex; flex-direction: column; gap: 10px; }
+.series-card img, .series-card .cover-blank {
+  width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 5px;
+  box-shadow: 0 16px 30px -16px rgba(20, 16, 12, 0.6);
+}
+.series-card figcaption { display: flex; flex-direction: column; gap: 2px; }
+.vol-n {
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--mint-deep);
+}
+.vol-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.vol-pages { font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft); }
+
 /* the empty slot that invites a recommendation */
 .spine-ghost {
   background: transparent; background-image: none; border: 2px dashed rgba(79, 70, 229, 0.45);
-  box-shadow: none; width: 38px; height: 214px; cursor: pointer;
+  box-shadow: none; width: 74px; height: 214px; cursor: pointer;
 }
 .spine-ghost .spine-title {
-  color: var(--mint-deep); font-size: 10px; letter-spacing: 0.06em; text-shadow: none;
+  color: var(--mint-deep); font-size: 9.5px; letter-spacing: 0.06em; text-shadow: none;
 }
 .spine-ghost:hover { border-color: var(--mint-deep); background: rgba(79, 70, 229, 0.05); }
 
