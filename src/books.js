@@ -3,14 +3,14 @@
 //   cover  = Open Library cover id; the image is loaded from
 //            https://covers.openlibrary.org/b/id/<cover>-M.jpg
 //   pages  = drives how thick the book looks on the shelf
-//   short  = optional shorter label for the spine; the full title still
-//            shows when the cover opens
+//   isbn   = use instead of `cover` when Open Library only has the right
+//            art under a specific edition
 // To add a book: find it on openlibrary.org, take the cover id from
 // the image URL, and add a row. A null cover just draws a plain spine.
 // ---------------------------------------------------------------
 
 export const read = [
-  { title: "Before the Coffee Gets Cold", short: "Before the Coffee", author: "Toshikazu Kawaguchi", pages: 240, cover: 9334159, year: 2015 },
+  { title: "Before the Coffee Gets Cold", author: "Toshikazu Kawaguchi", pages: 240, cover: 9334159, year: 2015 },
   { title: "Tales from the Cafe", author: "Toshikazu Kawaguchi", pages: 216, cover: 12198651, year: 2017 },
   { title: "The Song of Achilles", author: "Madeline Miller", pages: 385, cover: 7098465, year: 2011 },
   { title: "Pride and Prejudice", author: "Jane Austen", pages: 351, cover: 14348537, year: 1813 },
@@ -40,15 +40,15 @@ export const read = [
   { title: "Jewels of the Sun", author: "Nora Roberts", pages: 384, cover: 319069, year: 1999 },
   { title: "Becoming", author: "Michelle Obama", pages: 464, cover: 8824664, year: 2018 },
   { title: "The Zahir", author: "Paulo Coelho", pages: 371, cover: 10998270, year: 2006 },
-  { title: "The Alchemist", author: "Paulo Coelho", cover: 11556106, year: 2010 },
+  { title: "The Alchemist", author: "Paulo Coelho", pages: 197, isbn: "9780061122415", year: 1988 },
   { title: "The Winner Stands Alone", author: "Paulo Coelho", cover: 6390303, year: 2008 },
-  { title: "Ikigai", author: "Hector Garcia & Francesc Miralles", pages: 208, cover: 11300391, year: 2016 },
-  { title: "Days at the Morisaki Bookshop", short: "Morisaki Bookshop", author: "Satoshi Yagisawa", pages: 160, cover: 13482084, year: 2022 },
+  { title: "Ikigai", author: "Hector Garcia & Francesc Miralles", pages: 208, isbn: "9780143130727", year: 2016 },
+  { title: "Days at the Morisaki Bookshop", author: "Satoshi Yagisawa", pages: 160, cover: 13482084, year: 2022 },
 ]
 
 export const tbr = [
-  { title: "Girls Just Wanna Have Funds", short: "Girls Just Wanna", author: "Camilla Falkenberg", cover: 14390116, year: 2022 },
-  { title: "The Boy, the Mole, the Fox and the Horse", short: "The Boy & the Mole", author: "Charlie Mackesy", pages: 128, cover: 10523448, year: 2019 },
+  { title: "Girls Just Wanna Have Funds", author: "Camilla Falkenberg", pages: 288, cover: 14390116, year: 2022 },
+  { title: "The Boy, the Mole, the Fox and the Horse", author: "Charlie Mackesy", pages: 128, cover: 10523448, year: 2019 },
   { title: "Circe", author: "Madeline Miller", pages: 404, cover: 8739376, year: 2018 },
   { title: "Friends That Invest", pages: 270, cover: null },
   { title: "Small Things Like These", author: "Claire Keegan", pages: 112, cover: 10507091, year: 2020 },

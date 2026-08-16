@@ -684,25 +684,29 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 600; line-height: 1.06; lett
 }
 .cover-facts b { font-family: var(--mono); font-weight: 700; color: var(--ink); }
 
-/* the label that appears when you hover a book */
-.spine-label {
-  position: absolute; bottom: calc(100% + 12px); left: 50%;
-  transform: translateX(-50%) translateY(8px) scale(0.97);
+/* The hover label. It sits in the shelf row, NOT inside the spine strip:
+   that strip scrolls sideways, and a scroller clips its children on both
+   axes, which is what made the label bleed off the edge. Its left position
+   is clamped in JS so it always stays within the shelf. */
+.shelf-tip {
+  position: absolute; top: 16px; z-index: 12;
+  transform: translateX(-50%);
   background: var(--ink); color: #fdfbf6; border-radius: 10px;
   padding: 9px 14px; width: max-content; max-width: 250px;
-  opacity: 0; pointer-events: none; z-index: 20;
-  transition: opacity 0.24s var(--ease), transform 0.24s var(--pop);
+  pointer-events: none;
   display: flex; flex-direction: column; gap: 2px; text-align: center;
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.7);
+  animation: tip-in 0.22s var(--pop);
 }
-.spine-label strong { font-family: var(--disp); font-size: 13.5px; font-weight: 600; line-height: 1.25; }
-.spine-label em { font-style: normal; font-size: 11.5px; opacity: 0.72; }
-.spine-label::after {
+@keyframes tip-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.shelf-tip strong { font-family: var(--disp); font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.shelf-tip em { font-style: normal; font-size: 11.5px; opacity: 0.72; }
+.shelf-tip::after {
   content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
   border: 6px solid transparent; border-top-color: var(--ink);
-}
-.spine:hover .spine-label, .spine:focus-visible .spine-label,
-.series-unit:hover .spine-label, .series-unit:focus-visible .spine-label {
-  opacity: 1; transform: translateX(-50%) translateY(0) scale(1);
 }
 
 /* ---------- a series, standing together as a boxed set ---------- */
