@@ -37,7 +37,7 @@ export default function Play() {
             <p className="play-blurb">{travelling.blurb}</p>
           </Reveal>
           <Reveal delay={120}>
-            <Postcards cards={travelling.cards} />
+            <Postcards />
           </Reveal>
         </section>
 

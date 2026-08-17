@@ -11,18 +11,25 @@ export default function SideQuests({ quests, scribbles, submit }) {
 
   return (
     <div className="questboard">
-      {quests.map((q, i) => (
-        <div
-          className="quest-page"
-          style={{ '--rot': `${((i % 4) - 1.5) * 1.8}deg` }}
-          key={i}
-        >
-          <span className="quest-pin" aria-hidden="true" />
-          <span className="quest-emoji" aria-hidden="true">{q.emoji}</span>
-          <p>{q.text}</p>
-          {q.status ? <span className="quest-status">{q.status}</span> : null}
-        </div>
-      ))}
+      {quests.map((q, i) => {
+        const href = q.link ? links[q.link] : null
+        const Tag = href ? 'a' : 'div'
+        return (
+          <Tag
+            className={`quest-page${href ? ' quest-linked' : ''}`}
+            style={{ '--rot': `${((i % 4) - 1.5) * 1.8}deg` }}
+            key={i}
+            {...(href ? { href, target: '_blank', rel: 'noreferrer' } : null)}
+          >
+            <span className="quest-pin" aria-hidden="true" />
+            <span className="quest-emoji" aria-hidden="true">{q.emoji}</span>
+            <p>{q.text}</p>
+            {q.status ? (
+              <span className="quest-status">{q.status}{href ? ' ↗' : ''}</span>
+            ) : null}
+          </Tag>
+        )
+      })}
       {scribbles.map((s, i) => (
         <span
           className="quest-scribble"

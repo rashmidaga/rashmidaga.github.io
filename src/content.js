@@ -276,7 +276,7 @@ export const play = {
   travelling: {
     eyebrow: 'Next, a traveller',
     heading: 'Postcards',
-    blurb: 'Click one. Real photos going up soon.',
+    blurb: 'Everywhere I have been, one card at a time. Click any of them to open it.',
     cards: [
       { id: 'mumbai', label: 'Mumbai', art: 'mumbai', photos: [] },
       { id: 'boston', label: 'Boston', art: 'boston', photos: [] },
@@ -290,12 +290,16 @@ export const play = {
     heading: 'Side quests',
     blurb: 'The non-work backlog, pinned where I can see it. Got a quest for me?',
     quests: [
-      { emoji: '🏊', text: 'Learn to swim properly, not survive-the-deep-end swim.', status: 'in progress' },
-      { emoji: '🏃', text: 'First 5K this October, no walking.', status: 'training' },
-      { emoji: '✈️', text: 'Amsterdam and Vienna, one winter, one coat.', status: 'booked-ish' },
-      { emoji: '🎤', text: 'Say yes to the open mic before I feel ready.', status: 'someday' },
+      // note: flag emoji do not render on Windows, so this uses a croissant
+      { emoji: '🥐', text: 'Learn French properly. So far I can say allons-y with total confidence and understand nothing that comes after.', status: 'allons-y' },
+      { emoji: '📈', text: 'Learn to actually invest. Not vibes, not a savings account quietly losing to inflation.', status: 'reading up' },
+      { emoji: '📣', text: 'Be less shy on the internet. Bring people along while it happens instead of posting once it is safely over.', status: 'working on it' },
+      { emoji: '✍️', text: 'Put the inner monologue somewhere other than my head. That is what the Substack is for.', status: 'read it', link: 'substack' },
+      { emoji: '✉️', text: 'Send real letters. Stamps, bad handwriting, and the wait that makes it worth it.', status: 'ongoing' },
+      { emoji: '🚗', text: 'Learn to drive, so the road trip stops being a group chat fantasy.', status: 'overdue' },
+      { emoji: '🎤', text: 'Do an open mic. I know I am funny. The world remains unpolled.', status: 'scared' },
     ],
-    scribbles: ['do it scared', 'ship > perfect', 'ask the dumb question', 'saved ≠ done'],
+    scribbles: ['do it scared', 'ship > perfect', 'ask the dumb question', 'allons-y'],
     submit: {
       label: 'Send me a side quest. If it’s good, it gets pinned.',
       subject: 'A side quest for you',
